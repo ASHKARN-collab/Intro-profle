@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>COLYN — Personal Profile</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#06060a;--card:rgba(255,255,255,.055);--line:rgba(255,255,255,.11);--text:#f5f4fa;--muted:#9c9aa9;--purple:#9b6cff;--blue:#5ea7ff}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
+body{font-family:"DM Sans",sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden}
+body:before{content:"";position:fixed;inset:-20%;z-index:-2;background:radial-gradient(circle at 25% 20%,rgba(155,108,255,.18),transparent 28%),radial-gradient(circle at 80% 45%,rgba(94,167,255,.12),transparent 26%),radial-gradient(circle at 50% 90%,rgba(155,108,255,.08),transparent 30%);filter:blur(30px);animation:drift 12s ease-in-out infinite alternate}
+body:after{content:"";position:fixed;inset:0;z-index:-1;opacity:.035;background-image:linear-gradient(rgba(255,255,255,.5) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.5) 1px,transparent 1px);background-size:70px 70px;mask-image:linear-gradient(to bottom,black,transparent 75%)}
+@keyframes drift{to{transform:translate(3%, -2%) scale(1.05)}}
+nav{position:fixed;top:18px;left:50%;transform:translateX(-50%);width:min(920px,calc(100% - 30px));padding:12px 16px;display:flex;align-items:center;justify-content:space-between;background:rgba(10,10,16,.58);border:1px solid var(--line);border-radius:22px;backdrop-filter:blur(18px);z-index:20;box-shadow:0 20px 60px rgba(0,0,0,.25)}
+.logo{font:700 19px "Space Grotesk";letter-spacing:.18em}.navlinks{display:flex;gap:22px}.navlinks a{color:#c9c6d2;text-decoration:none;font-size:13px}.navlinks a:hover{color:white}
+section{width:min(1080px,calc(100% - 36px));margin:auto}
+.hero{min-height:100vh;display:grid;place-items:center;text-align:center;padding:130px 0 90px;position:relative}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:rgba(255,255,255,.04);padding:8px 13px;border-radius:999px;color:#c8c5d2;font-size:12px;margin-bottom:24px}
+.dot{width:7px;height:7px;border-radius:50%;background:#8dffbd;box-shadow:0 0 14px #8dffbd}
+h1{font:700 clamp(68px,14vw,160px)/.82 "Space Grotesk";letter-spacing:-.08em;background:linear-gradient(100deg,#fff 15%,#bfa9ff 55%,#6db2ff);-webkit-background-clip:text;color:transparent}
+.hero p{max-width:620px;margin:28px auto 32px;color:var(--muted);font-size:clamp(16px,2vw,19px);line-height:1.7}
+.btns{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}.btn{padding:13px 19px;border-radius:13px;text-decoration:none;font-weight:600;font-size:14px;transition:.3s}.primary{color:white;background:linear-gradient(135deg,var(--purple),#6c8fff);box-shadow:0 10px 35px rgba(126,108,255,.25)}.secondary{color:#ddd;background:var(--card);border:1px solid var(--line)}.btn:hover{transform:translateY(-3px)}
+section:not(.hero){padding:105px 0}.section-head{display:flex;align-items:end;justify-content:space-between;margin-bottom:28px}.kicker{color:#9d8cff;font-size:12px;text-transform:uppercase;letter-spacing:.2em;margin-bottom:10px}.section-title{font:600 clamp(32px,5vw,55px)/1 "Space Grotesk";letter-spacing:-.04em}.section-desc{color:var(--muted);max-width:420px;line-height:1.6}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.card{padding:25px;border:1px solid var(--line);background:linear-gradient(145deg,rgba(255,255,255,.07),rgba(255,255,255,.025));border-radius:24px;min-height:180px;transition:.35s;position:relative;overflow:hidden}.card:before{content:"";position:absolute;width:150px;height:150px;background:rgba(155,108,255,.12);filter:blur(45px);top:-70px;right:-50px}.card:hover{transform:translateY(-7px);border-color:rgba(155,108,255,.38);box-shadow:0 25px 60px rgba(0,0,0,.25)}.icon{font-size:25px;margin-bottom:25px}.card h3{font:600 21px "Space Grotesk";margin-bottom:9px}.card p{color:var(--muted);line-height:1.6;font-size:14px}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center}.about-copy{color:#bbb8c5;line-height:1.9;font-size:16px}.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}.stat{padding:22px;border:1px solid var(--line);border-radius:20px;background:var(--card)}.stat strong{font:600 34px "Space Grotesk";display:block}.stat span{font-size:12px;color:var(--muted)}
+.project{min-height:240px;display:flex;flex-direction:column;justify-content:end}.project .tag{font-size:11px;color:#bcaaff;text-transform:uppercase;letter-spacing:.15em;margin-bottom:9px}.project h3{font-size:25px}
+.contact{text-align:center;border:1px solid var(--line);background:linear-gradient(135deg,rgba(155,108,255,.11),rgba(94,167,255,.06));border-radius:30px;padding:70px 25px}.contact p{color:var(--muted);margin:15px auto 25px}
+footer{width:min(1080px,calc(100% - 36px));margin:auto;padding:35px 0 55px;border-top:1px solid var(--line);display:flex;justify-content:space-between;color:#777581;font-size:12px}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s ease}.reveal.show{opacity:1;transform:none}
+@media(max-width:760px){.navlinks{display:none}.hero{padding-top:150px}.grid,.about{grid-template-columns:1fr}.section-head{display:block}.section-desc{margin-top:15px}.stats{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<nav><div class="logo">COLYN</div><div class="navlinks"><a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#contact">Contact</a></div></nav>
+
+<main>
+<section class="hero">
+<div>
+<div class="eyebrow"><span class="dot"></span> Available for new ideas</div>
+<h1>COLYN</h1>
+<p>A personal space for creativity, projects, interests, and everything that makes me — me.</p>
+<div class="btns"><a class="btn primary" href="#about">View Profile ↓</a><a class="btn secondary" href="#contact">Connect</a></div>
+</div>
+</section>
+
+<section id="about" class="reveal">
+<div class="section-head"><div><div class="kicker">01 — Meet COLYN</div><div class="section-title">Meet COLYN.</div></div></div>
+<div class="about">
+<div>
+<p class="about-copy" style="font-size:20px;color:#eee;line-height:1.75;margin-bottom:14px;">Meet COLYN with an intelligent mindset, a beautiful face, innocent looks, and a heart-touching smile.</p>
+<p style="font:600 22px 'Space Grotesk';margin-bottom:16px;">Hey I am COLYN ✌🏻.</p>
+<p class="about-copy">I believe every idea has the potential to become something beautiful.</p>
+<p class="about-copy">I love exploring creativity and expressing myself in my own way.</p>
+<p class="about-copy">I stay curious, keep learning, and enjoy discovering new things.</p>
+<p class="about-copy">My personality is a mix of innocence, confidence, and imagination.</p>
+<p class="about-copy">This little space is a reflection of who I am and what I love.</p>
+</div>
+<div class="stats"><div class="stat"><strong>∞</strong><span>Ideas to explore</span></div><div class="stat"><strong>24/7</strong><span>Curiosity mode</span></div><div class="stat"><strong>01</strong><span>Unique journey</span></div><div class="stat"><strong>100%</strong><span>My style</span></div></div>
+</div>
+</section>
+
+<section id="skills" class="reveal">
+<div class="section-head"><div><div class="kicker">02 — Interests</div><div class="section-title">What I’m into.</div></div><p class="section-desc">A flexible section for the skills, hobbies, passions, and topics you want visitors to remember.</p></div>
+<div class="grid"><div class="card"><div class="icon">✦</div><h3>Creative</h3><p>Visual ideas, design, photography, editing, and experimenting with new concepts.</p></div><div class="card"><div class="icon">◈</div><h3>Digital</h3><p>Technology, websites, social content, and discovering what can be built online.</p></div><div class="card"><div class="icon">∞</div><h3>Curious</h3><p>Always learning, exploring new interests, and turning random ideas into projects.</p></div></div>
+</section>
+
+<section id="projects" class="reveal">
+<div class="section-head"><div><div class="kicker">03 — Projects</div><div class="section-title">Things I’ve made.</div></div></div>
+<div class="grid"><div class="card project"><div class="tag">Project 01</div><h3>Creative Project</h3><p>A place for your best creation or experiment.</p></div><div class="card project"><div class="tag">Project 02</div><h3>Digital Space</h3><p>Showcase a website, edit, design, or digital idea.</p></div><div class="card project"><div class="tag">Project 03</div><h3>Next Chapter</h3><p>A future project waiting to be revealed.</p></div></div>
+</section>
+
+<section id="contact" class="reveal">
+<div class="contact">
+<div class="kicker">04 — Follow Me</div>
+<div class="section-title">Follow me on Insta.</div>
+<p style="font:600 21px 'Space Grotesk';color:#eee;">@ content _142</p>
+<div class="btns"><a class="btn primary" href="https://www.instagram.com/content_142/" target="_blank" rel="noopener">Follow on Instagram ↗</a></div>
+<p style="margin-top:28px;">Designed by Colyn -</p>
+<p style="margin-top:4px;color:#eee;">Thanks visit Again</p>
+</div>
+</section>
+</main>
+
+<footer><span>© 2026 COLYN</span><span>Designed by Colyn -</span></footer>
+<script>
+const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('show')}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+</script>
+</body>
+</html>
